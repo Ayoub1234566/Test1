@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my Valentine?</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fce4ec; /* Light pink background */
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background-color: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            transition: all 0.3s ease;
+        }
+
+        .cat-img {
+            width: 150px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: bold;
+        }
+
+        #noBtn {
+            background-color: #e0e0e0;
+            color: #555;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 18px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #success-message h1 {
+            color: #ff4d6d;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Proposal Interface -->
+    <div id="proposal-card" class="card">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHYxdm84YmI1Zmx6dzR6eGZ5bm53eGZ5bm53eGZ5bm53eGZ5bm53JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/K97pQXWECJpL70N2zY/giphy.gif" alt="Cute Cat" class="cat-img">
+        <h1 id="question">Cyrine, will you be my valentine?</h1>
+        <div class="buttons">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <!-- Success Interface -->
+    <div id="success-message" class="card hidden">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW00Ym84YmI1Zmx6dzR6eGZ5bm53eGZ5bm53eGZ5bm53eGZ5bm53JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/MDJ9uLGiTLBRC/giphy.gif" alt="Happy Cat" class="cat-img">
+        <h1>You are invited to pass the Valentine's Day with Ayoub! ❤️</h1>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const proposalCard = document.getElementById('proposal-card');
+        const successMessage = document.getElementById('success-message');
+
+        let yesFontSize = 18;
+        let paddingVertical = 10;
+        let paddingHorizontal = 25;
+
+        // When 'No' is clicked, make 'Yes' bigger
+        noBtn.addEventListener('click', () => {
+            yesFontSize += 20; // Increase font size
+            paddingVertical += 10;
+            paddingHorizontal += 20;
+
+            yesBtn.style.fontSize = `${yesFontSize}px`;
+            yesBtn.style.padding = `${paddingVertical}px ${paddingHorizontal}px`;
+            
+            // Optional: Move the 'No' button randomly or change text
+            const phrases = ["Are you sure?", "Think again!", "Really?", "Pwease?", "Don't do this to me"];
+            noBtn.innerText = phrases[Math.floor(Math.random() * phrases.length)];
+        });
+
+        // When 'Yes' is clicked, show the success screen
+        yesBtn.addEventListener('click', () => {
+            proposalCard.classList.add('hidden');
+            successMessage.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
